@@ -48,3 +48,13 @@ Desktop.ini
 htmlcov/
 .coverage
 coverage.xml
+
+# Local AWS and API testing files
+lambda-event.json
+prediction-body.json
+response.json
+
+# Temporary deployment configuration
+api-cors.json
+bucket-policy.json
+cloudfront-config.json
