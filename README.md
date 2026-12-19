@@ -11,7 +11,7 @@ It combines a trained Random Forest classification model, a FastAPI backend, a R
 
 ## 🚀 Live Application
 
-**Frontend:** http://fogguard-ai-frontend-911805403829.s3-website-ap-southeast-2.amazonaws.com
+**Frontend:** [Open FogGuard AI Dashboard](http://fogguard-ai-frontend-911805403829.s3-website-ap-southeast-2.amazonaws.com)
 
 **Backend API:** https://v58ha1b24m.execute-api.ap-southeast-2.amazonaws.com
 
@@ -20,6 +20,23 @@ It combines a trained Random Forest classification model, a FastAPI backend, a R
 **Model Information:** https://v58ha1b24m.execute-api.ap-southeast-2.amazonaws.com/model-info
 
 > Note: The frontend currently uses an Amazon S3 static website endpoint over HTTP. CloudFront HTTPS distribution is pending AWS account verification.
+
+---
+
+## 📸 Dashboard Preview
+
+The FogGuard AI dashboard provides an interactive interface for weather observation, atmospheric condition analysis and experimental visibility-risk assessment.
+
+![FogGuard AI Dashboard](screenshots/dashboard-overview.png)
+
+**Dashboard capabilities:**
+
+- Weather information and atmospheric measurements.
+- Location-based weather data retrieval.
+- Current and previous weather observation inputs.
+- Three-hour visibility-risk prediction.
+- Risk classification and class probability visualization.
+- Backend connection status and model information.
 
 ---
 
@@ -294,134 +311,4 @@ The values above are an example response, not a guaranteed prediction for curren
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/kaushikreddy070705/FogGuard-AI.git
-cd FogGuard-AI
-```
-
-### 2. Create Python environment
-
-Windows PowerShell:
-
-```powershell
-py -3.12 -m venv .venv
-.venv\Scripts\Activate.ps1
-```
-
-### 3. Install backend dependencies
-
-From the project root:
-
-```powershell
-pip install -r backend/requirements.txt
-```
-
-### 4. Start backend
-
-From the project root:
-
-```powershell
-uvicorn backend.app.main:app --reload --port 8001
-```
-
-Backend:
-
-`http://127.0.0.1:8001`
-
-Swagger documentation:
-
-`http://127.0.0.1:8001/docs`
-
-### 5. Start frontend
-
-Open another terminal:
-
-```powershell
-cd frontend
-npm install
-npm run dev
-```
-
-Frontend:
-
-`http://localhost:5173`
-
-For local development, configure `frontend/.env` with:
-
-```env
-VITE_API_BASE_URL=http://127.0.0.1:8001
-```
-
----
-
-## 🧪 Testing
-
-Run backend tests from the project root:
-
-```powershell
-python -m pytest tests/test_api.py -v
-```
-
-The current backend test suite contains nine passing tests covering:
-
-- Root endpoint
-- Health endpoint
-- Model information
-- Valid predictions
-- Invalid observation intervals
-- Timezone validation
-- Dew-point validation
-- CORS allowed origins
-- CORS rejected origins
-
----
-
-## ☁️ AWS Deployment
-
-The backend is deployed using a Docker container image.
-
-Deployment components:
-
-1. Docker builds the Python Lambda container.
-2. Amazon ECR stores the container image.
-3. AWS Lambda executes the FastAPI application using Mangum.
-4. API Gateway exposes the backend endpoints.
-5. Amazon S3 hosts the React production build.
-6. CloudWatch captures Lambda execution logs.
-
-CloudFront HTTPS distribution is pending AWS account verification.
-
----
-
-## 🔮 Future Improvements
-
-- Expand the dataset with additional weather stations and years.
-- Improve minority-class detection.
-- Evaluate models using station-held-out validation.
-- Calibrate class probabilities.
-- Introduce additional weather and atmospheric features.
-- Explore time-series forecasting architectures.
-- Add secure HTTPS delivery through CloudFront when account verification permits.
-- Add automated monitoring and model-performance tracking.
-- Investigate road-level visibility data for real-world validation.
-
----
-
-## 👨‍💻 Author
-
-**Kaushik Reddy**
-
-B.Tech – Computer Science and Engineering (AI & ML)
-
-Mohan Babu University
-
-GitHub: https://github.com/kaushikreddy070705
-
----
-
-## 📜 Disclaimer
-
-FogGuard AI is an educational and experimental machine-learning project.
-
-Predictions are estimates based on historical station observations and weather-model inputs. They are not official weather warnings, guaranteed forecasts, or certified road-safety assessments.
-
-Always follow official weather alerts and local road-safety guidance.
+git clone https://github.com/kaushikredd
