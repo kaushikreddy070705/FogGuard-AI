@@ -253,7 +253,7 @@ The public API Gateway deployment does not currently expose the Swagger UI route
 
 For local development, interactive Swagger documentation is available at:
 
-`http://127.0.0.1:8001/docs`
+`http://127.0.0.1:8010/docs`
 
 ### Prediction Example
 
@@ -300,17 +300,168 @@ The values above are an example response, not a guaranteed prediction for curren
 
 ---
 
-## 💻 Local Development Setup
+## Local Development Setup
+
+Follow these instructions to run FogGuard AI locally.
 
 ### Prerequisites
 
 - Python 3.12
-- Node.js
-- npm
+- Node.js and npm
 - Git
-- Docker (optional for local container testing)
+- Docker (optional)
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/kaushikredd
+git clone https://github.com/kaushikreddy070705/FogGuard-AI.git
+cd FogGuard-AI
+```
+
+### 2. Set Up the Backend
+
+Create a Python virtual environment:
+
+**Windows PowerShell:**
+
+```powershell
+py -3.12 -m venv .venv
+```
+
+Activate the virtual environment:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Upgrade pip:
+
+```powershell
+python -m pip install --upgrade pip
+```
+
+Install backend dependencies:
+
+```powershell
+pip install -r backend/requirements.txt
+```
+
+Start the FastAPI backend:
+
+```powershell
+uvicorn backend.app.main:app --reload --host 127.0.0.1 --port 8010
+```
+
+The backend will be available at:
+
+| Service | URL |
+|---|---|
+| API Base URL | http://127.0.0.1:8010 |
+| Swagger Documentation | http://127.0.0.1:8010/docs |
+| Health Check | http://127.0.0.1:8010/health |
+| Model Information | http://127.0.0.1:8010/model-info |
+
+### 3. Configure the Frontend
+
+Open a second terminal and navigate to the frontend directory:
+
+```powershell
+cd frontend
+```
+
+Install frontend dependencies:
+
+```powershell
+npm install
+```
+
+Create a `.env` file inside the `frontend` directory:
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8010
+```
+
+This environment variable configures the frontend to communicate with the locally running FastAPI backend.
+
+Start the React development server:
+
+```powershell
+npm run dev
+```
+
+Open the application in your browser:
+
+http://localhost:5173
+
+### 4. Verify Backend Connectivity
+
+Make sure the backend server is running.
+
+Test the health endpoint:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8010/health
+```
+
+Expected response:
+
+```json
+{
+  "status": "healthy",
+  "model_loaded": true
+}
+```
+
+Check model information:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8010/model-info
+```
+
+The response should contain:
+
+- Model name: Random Forest V2
+- Algorithm: Random Forest Classifier
+- Prediction horizon: 3 hours
+- Input feature count: 12
+- Prediction classes: HIGH, LOW, MODERATE
+
+### 5. Frontend Quality Checks
+
+Run these commands from the `frontend` directory.
+
+Check code quality:
+
+```bash
+npm run lint
+```
+
+Create a production build:
+
+```bash
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npm run preview
+```
+
+The production build will be generated in:
+
+```text
+frontend/dist/
+```
+
+### 6. Optional Docker Support
+
+Docker is used for container-based deployment and testing.
+
+The backend Docker configuration is available at:
+
+```text
+backend/Dockerfile
+```
+
+Refer to the Dockerfile and deployment configuration for container-specific instructions.
