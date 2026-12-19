@@ -66,6 +66,8 @@ These thresholds are experimental project definitions, not universal official ro
 ---
 
 ## 🏗️ System Architecture
+![FogGuard AI System Architecture](docs/images/architecture.png)
+
 
 ```text
               USER
