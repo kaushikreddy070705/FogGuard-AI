@@ -15,7 +15,11 @@ It combines a trained Random Forest classification model, a FastAPI backend, a R
 
 **Backend API:** https://v58ha1b24m.execute-api.ap-southeast-2.amazonaws.com
 
-**API Documentation:** https://v58ha1b24m.execute-api.ap-southeast-2.amazonaws.com/docs
+**API Health:** https://v58ha1b24m.execute-api.ap-southeast-2.amazonaws.com/health
+
+**Model Information:** https://v58ha1b24m.execute-api.ap-southeast-2.amazonaws.com/model-info
+
+> Note: The frontend currently uses an Amazon S3 static website endpoint over HTTP. CloudFront HTTPS distribution is pending AWS account verification.
 
 ---
 
@@ -206,7 +210,7 @@ The model is experimental and must not be used as the sole basis for driving or 
 
 ## ⚙️ API Endpoints
 
-Base URL:
+**Base URL:**
 
 ```text
 https://v58ha1b24m.execute-api.ap-southeast-2.amazonaws.com
@@ -219,13 +223,22 @@ https://v58ha1b24m.execute-api.ap-southeast-2.amazonaws.com
 | POST | /predict | Visibility-risk prediction |
 | GET | /weather/observations | Retrieve weather estimates |
 
-Interactive API documentation:
+### API Availability
 
-`/docs`
+The deployed API has been verified for:
+
+- `/health` — HTTP 200
+- `/model-info` — HTTP 200
+
+The public API Gateway deployment does not currently expose the Swagger UI route (`/docs`).
+
+For local development, interactive Swagger documentation is available at:
+
+`http://127.0.0.1:8001/docs`
 
 ### Prediction Example
 
-Request:
+**Request:**
 
 ```json
 {
@@ -248,7 +261,7 @@ Request:
 }
 ```
 
-Example response:
+**Example response:**
 
 ```json
 {
@@ -263,6 +276,8 @@ Example response:
   "experimental": true
 }
 ```
+
+The values above are an example response, not a guaranteed prediction for current weather conditions.
 
 ---
 
@@ -294,6 +309,8 @@ py -3.12 -m venv .venv
 
 ### 3. Install backend dependencies
 
+From the project root:
+
 ```powershell
 pip install -r backend/requirements.txt
 ```
@@ -321,7 +338,6 @@ Open another terminal:
 ```powershell
 cd frontend
 npm install
-npm install recharts lucide-react
 npm run dev
 ```
 
